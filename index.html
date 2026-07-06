@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نبض الدماغ التفاعلي | رحلة تفاعلية لفهم مرض مويا مويا - Brain Pulse Interactive</title>
+  <meta name="description" content="رحلة تفاعلية سينمائية لفهم مرض مويا مويا (Moyamoya Disease) من خلال محاكاة ثلاثية الأبعاد لشرايين الدماغ وتدفق الدم.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="lang-ar">
+
+  <!-- Header -->
+  <header id="mainHeader">
+    <a href="#" class="logo">
+      <img src="image.png" alt="Moyamoya Logo" class="logo-img">
+      <span data-lang="ar">نبض الدماغ التفاعلي</span>
+      <span data-lang="en">Brain Pulse Interactive</span>
+    </a>
+    
+    <div class="nav-actions">
+      <button class="btn-lang" id="langToggle" aria-label="Toggle Language">
+        <span class="btn-lang-text" data-lang="ar">English</span>
+        <span class="btn-lang-text" data-lang="en">العربية</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Interactive Hero / Experience Section -->
+  <section class="hero-experience" id="experienceSection">
+    
+    <!-- Canvas for Visual Brain Simulation -->
+    <div class="canvas-container">
+      <canvas id="brainCanvas"></canvas>
+    </div>
+    
+    <!-- Initial Hero Text & Call To Action -->
+    <div class="hero-content" id="heroContent">
+      <span class="badge-tag">
+        <span data-lang="ar">توعية طبية تفاعلية</span>
+        <span data-lang="en">Interactive Awareness</span>
+      </span>
+      <h1 class="hero-title">
+        <span data-lang="ar">نبض الدماغ التفاعلي</span>
+        <span data-lang="en">Brain Pulse Interactive</span>
+      </h1>
+      <p class="hero-subtitle">
+        <span data-lang="ar">رحلة تفاعلية لفهم مرض مويا مويا</span>
+        <span data-lang="en">An interactive journey through Moyamoya Disease</span>
+      </p>
+      <div class="hero-headline-ar">
+        <span data-lang="ar">استكشف التغيرات الشريانية داخل الدماغ بشكل حي</span>
+        <span data-lang="en">Explore visual arterial changes inside the brain dynamically</span>
+      </div>
+      
+      <button class="btn-primary" id="startExperienceBtn">
+        <span data-lang="ar">ابدأ تجربة مويا مويا</span>
+        <span data-lang="en">Experience Moyamoya</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Scroll Down Prompt Indicator -->
+    <div class="scroll-indicator" id="scrollIndicator">
+      <span data-lang="ar">اسحب لأسفل للمعلومات</span>
+      <span data-lang="en">Scroll Down for Information</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M12 5v14M19 12l-7 7-7-7"/>
+      </svg>
+    </div>
+
+    <!-- Glassmorphic Step-by-Step Experience Panel -->
+    <div class="experience-panel" id="experiencePanel">
+      <div class="panel-header">
+        <span class="panel-step-indicator" id="panelStepIndicator">01 / 06</span>
+        <button class="panel-close" id="closeExperienceBtn" aria-label="Close Experience">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      
+      <div class="panel-body">
+        <!-- Stage Title -->
+        <h2 class="stage-title-ar" id="stageTitleAr">تدفق دم طبيعي</h2>
+        <div class="stage-title-en" id="stageTitleEn">Healthy Blood Flow</div>
+        
+        <!-- Stage Description -->
+        <p class="stage-desc-ar" id="stageDescAr">تتدفق الدماء بشكل طبيعي وسلس عبر الشرايين الرئيسية المغذية للدماغ، مما يضمن وصول الأكسجين لكافة الخلايا بكفاءة.</p>
+        <p class="stage-desc-en" id="stageDescEn">Blood flows smoothly and rapidly through the main arteries, supplying the brain with necessary oxygen and nutrients.</p>
+      </div>
+      
+      <div class="panel-footer">
+        <!-- Progress dots -->
+        <div class="dots-indicator" id="dotsIndicator">
+          <span class="dot active" data-step="0"></span>
+          <span class="dot" data-step="1"></span>
+          <span class="dot" data-step="2"></span>
+          <span class="dot" data-step="3"></span>
+          <span class="dot" data-step="4"></span>
+          <span class="dot" data-step="5"></span>
+        </div>
+        
+        <!-- Navigation Buttons -->
+        <div class="nav-buttons">
+          <button class="btn-secondary" id="prevBtn" disabled>
+            <span data-lang="ar">السابق</span>
+            <span data-lang="en">Previous</span>
+          </button>
+          <button class="btn-secondary btn-nav-next" id="nextBtn">
+            <span data-lang="ar">التالي</span>
+            <span data-lang="en">Next</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: What is Moyamoya -->
+  <section class="info-section" id="whatIsSection">
+    <div class="section-header">
+      <span class="section-subtitle">
+        <span data-lang="ar">نظرة عامة</span>
+        <span data-lang="en">Overview</span>
+      </span>
+      <h2 class="section-title-ar">ما هو مرض مويا مويا؟</h2>
+      <div class="section-title-en">What is Moyamoya Disease?</div>
+    </div>
+
+    <div class="cards-grid two-cols">
+      <!-- Card 1 -->
+      <div class="medical-card">
+        <div class="card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+        </div>
+        <h3 class="card-title-ar">معنى الاسم</h3>
+        <div class="card-title-en">The Meaning of Moyamoya</div>
+        <p class="card-body-ar">كلمة "مويا مويا" هي مصطلح ياباني يعني "سحابة من الدخان". يصف هذا الاسم المظهر المميز لشبكة الأوعية الدموية الصغيرة الهشة التي تنمو حول الشرايين المتضيقة لتعويض نقص الدم، والتي تبدو كالدخان في صور الأشعة.</p>
+        <p class="card-body-en">"Moyamoya" is a Japanese term meaning "puff of smoke". It describes the appearance of the web of tiny, fragile collateral blood vessels that form at the base of the brain to bypass blocked arteries.</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="medical-card">
+        <div class="card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="12" rx="2" ry="2"/>
+            <line x1="2" y1="20" x2="22" y2="20"/>
+            <line x1="12" y1="16" x2="12" y2="20"/>
+          </svg>
+        </div>
+        <h3 class="card-title-ar">طبيعة المرض</h3>
+        <div class="card-title-en">Nature of the Disease</div>
+        <p class="card-body-ar">هو اضطراب وعائي نادر ومزمن يتسم بالتضيق التدريجي للشرايين الرئيسية داخل الجمجمة (الشريان السباتي الباطن وفروعه). يؤدي هذا التضيق إلى نقص وصول الدم الغني بالأكسجين للدماغ.</p>
+        <p class="card-body-en">It is a rare, progressive blood vessel disorder in which the internal carotid artery inside the skull becomes blocked or narrowed, reducing blood flow to your brain.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Warning Signs -->
+  <section class="info-section" id="signsSection">
+    <div class="section-header">
+      <span class="section-subtitle">
+        <span data-lang="ar">الأعراض والتشخيص</span>
+        <span data-lang="en">Symptoms & Detection</span>
+      </span>
+      <h2 class="section-title-ar">الأعراض التحذيرية الشائعة</h2>
+      <div class="section-title-en">Common Warning Signs</div>
+    </div>
+
+    <div class="cards-grid three-cols">
+      <!-- Sign 1: Weakness -->
+      <div class="medical-card">
+        <div class="card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 10h-4V4H10v6H6l6 6 6-6zm-6 8h12v2H0v-2h12z"/>
+          </svg>
+        </div>
+        <h3 class="card-title-ar">ضعف مفاجئ</h3>
+        <div class="card-title-en">Sudden Weakness</div>
+        <p class="card-body-ar">ضعف مفاجئ أو شلل أو خدر في الوجه أو الذراع أو الساق، وغالبًا ما يؤثر على جانب واحد من الجسم (النوبات الإقفارية العابرة).</p>
+        <p class="card-body-en">Sudden weakness, numbness, or paralysis in your face, arm, or leg, typically on one side of the body, often presenting as TIAs.</p>
+      </div>
+
+      <!-- Sign 2: Speech Difficulty -->
+      <div class="medical-card">
+        <div class="card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <h3 class="card-title-ar">صعوبة في النطق</h3>
+        <div class="card-title-en">Speech Difficulty</div>
+        <p class="card-body-ar">صعوبة في التحدث أو صعوبة في فهم كلام الآخرين، أو التحدث بكلمات غير واضحة ومبهمة.</p>
+        <p class="card-body-en">Difficulty speaking, slurred speech, or trouble understanding others during transient ischemic events.</p>
+      </div>
+
+      <!-- Sign 3: Repeated Headaches -->
+      <div class="medical-card">
+        <div class="card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12s4.477-10 10-10zm0 5a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h2a1 1 0 0 0 0-2h-1V8a1 1 0 0 0-1-1z"/>
+          </svg>
+        </div>
+        <h3 class="card-title-ar">صداع متكرر</h3>
+        <div class="card-title-en">Repeated Headaches</div>
+        <p class="card-body-ar">نوبات متكررة وشديدة من الصداع المستمر التي قد لا تستجيب للمسكنات البسيطة، نتيجة لتغيرات ضغط الدم الوعائي.</p>
+        <p class="card-body-en">Frequent, severe headaches that are persistent, caused by altered cerebral blood flow hemodynamics.</p>
+      </div>
+
+      <!-- Sign 4: Seizures -->
+      <div class="medical-card">
+        <div class="card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+        </div>
+        <h3 class="card-title-ar">تشنجات ونوبات صرع</h3>
+        <div class="card-title-en">Seizures</div>
+        <p class="card-body-ar">حدوث تشنجات لاإرادية مفاجئة ناتجة عن انقطاع تدفق الدم الكافي أو تهيج القشرة المخية.</p>
+        <p class="card-body-en">Uncontrolled electrical disturbances in the brain (seizures) triggered by oxygen and blood deprivation.</p>
+      </div>
+
+      <!-- Sign 5: Vision Changes -->
+      <div class="medical-card">
+        <div class="card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </div>
+        <h3 class="card-title-ar">تغيرات الرؤية</h3>
+        <div class="card-title-en">Vision Changes</div>
+        <p class="card-body-ar">فقدان مفاجئ أو تشوش في الرؤية، أو رؤية مزدوجة نتيجة تأثر الفص البصري في الدماغ بنقص التروية.</p>
+        <p class="card-body-en">Blurry vision, sudden loss of vision, or double vision caused by restricted blood flow to visual brain areas.</p>
+      </div>
+
+      <!-- Sign 6: Stroke Symptoms -->
+      <div class="medical-card">
+        <div class="card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </div>
+        <h3 class="card-title-ar">أعراض تشبه الجلطة</h3>
+        <div class="card-title-en">Stroke-Like Symptoms</div>
+        <p class="card-body-ar">قد يعاني المريض من دوار مفاجئ، أو فقدان التوازن، أو صعوبة في الحركة تتلاشى بعد دقائق وتتكرر لاحقًا.</p>
+        <p class="card-body-en">Transient neurological deficits that mimic a stroke, often resolving in minutes, but recurring over time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Risk Factors -->
+  <section class="info-section" id="riskSection">
+    <div class="section-header">
+      <span class="section-subtitle">
+        <span data-lang="ar">العوامل المهيأة</span>
+        <span data-lang="en">Epidemiology</span>
+      </span>
+      <h2 class="section-title-ar">من هم الأكثر عرضة للإصابة؟</h2>
+      <div class="section-title-en">Who May Be at Higher Risk?</div>
+    </div>
+
+    <div class="cards-grid three-cols">
+      <!-- Children -->
+      <div class="medical-card">
+        <h3 class="card-title-ar">الأطفال (تحت سن 10)</h3>
+        <div class="card-title-en">Children</div>
+        <p class="card-body-ar">عادة ما يتم تشخيص ذروة المرض الأولى لدى الأطفال الذين يقل عمرهم عن 10 سنوات، وغالبًا ما يظهر بنوبات نقص تروية عابرة.</p>
+        <p class="card-body-en">The first peak of onset is frequently seen in children under the age of 10, commonly presenting as transient ischemic events.</p>
+      </div>
+
+      <!-- Adults -->
+      <div class="medical-card">
+        <h3 class="card-title-ar">البالغون (بين 30 و 40)</h3>
+        <div class="card-title-en">Adults</div>
+        <p class="card-body-ar">تحدث ذروة المرض الثانية في الثلاثينات والأربعينات من العمر، وغالبًا ما يظهر لدى البالغين كنزيف في الدماغ أو جلطة دماغية مفاجئة.</p>
+        <p class="card-body-en">A second peak of diagnosis occurs in adults in their 30s and 40s, more commonly presenting as cerebral hemorrhages.</p>
+      </div>
+
+      <!-- Family History -->
+      <div class="medical-card">
+        <h3 class="card-title-ar">التاريخ العائلي</h3>
+        <div class="card-title-en">Family History</div>
+        <p class="card-body-ar">نحو 10% إلى 15% من المصابين بمرض مويا مويا لديهم قريب مصاب بالمرض، مما يشير إلى وجود عامل وراثي جيني.</p>
+        <p class="card-body-en">Roughly 10% to 15% of individuals diagnosed have a family history, highlighting a strong genetic correlation.</p>
+      </div>
+
+      <!-- East Asian Ancestry -->
+      <div class="medical-card">
+        <h3 class="card-title-ar">أصول شرق آسيا</h3>
+        <div class="card-title-en">East Asian Ancestry</div>
+        <p class="card-body-ar">ينتشر المرض بشكل ملحوظ في بلدان شرق آسيا (مثل اليابان وكوريا والصين) مقارنة بالمناطق الجغرافية الأخرى.</p>
+        <p class="card-body-en">Moyamoya is significantly more prevalent in East Asian countries (Japan, Korea, China) than in Western nations.</p>
+      </div>
+
+      <!-- Genetic Conditions -->
+      <div class="medical-card">
+        <h3 class="card-title-ar">متلازمة داون</h3>
+        <div class="card-title-en">Down Syndrome</div>
+        <p class="card-body-ar">يرتبط مرض مويا مويا أحيانًا ببعض المتلازمات الصبغية والوراثية مثل متلازمة داون بشكل يفوق المعدلات الطبيعية.</p>
+        <p class="card-body-en">There is a well-documented clinical association between Moyamoya Disease and Down Syndrome.</p>
+      </div>
+
+      <!-- Sickle Cell -->
+      <div class="medical-card">
+        <h3 class="card-title-ar">فقر الدم المنجلي</h3>
+        <div class="card-title-en">Sickle Cell Disease</div>
+        <p class="card-body-ar">يعتبر فقر الدم المنجلي أحد العوامل المهيأة لتطور المرض، نتيجة لتكرر انسداد الأوعية الدموية الدقيقة وتضرر جدران الشرايين.</p>
+        <p class="card-body-en">Vascular complications from Sickle Cell Disease can lead to progressive cerebral arterial stenosis and Moyamoya.</p>
+      </div>
+
+      <!-- NF1 -->
+      <div class="medical-card">
+        <h3 class="card-title-ar">الأورام الليفية العصبية (NF1)</h3>
+        <div class="card-title-en">Neurofibromatosis Type 1</div>
+        <p class="card-body-ar">المرضى المصابون بالورم الليفي العصبي من النوع الأول لديهم احتمالية أعلى لتطور تضيقات الشرايين الدماغية المرتبطة بمويا مويا.</p>
+        <p class="card-body-en">Patients with Neurofibromatosis Type 1 have an increased risk of developing cerebral vasculopathy similar to Moyamoya.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Treatment Idea -->
+  <section class="info-section" id="treatmentSection">
+    <div class="section-header">
+      <span class="section-subtitle">
+        <span data-lang="ar">العلاج والخيارات</span>
+        <span data-lang="en">Therapy Options</span>
+      </span>
+      <h2 class="section-title-ar">كيف يتم التعامل مع مويا مويا؟</h2>
+      <div class="section-title-en">How is Moyamoya Treated?</div>
+    </div>
+
+    <div class="treatment-layout">
+      <!-- Visual schematic (minimal museum-like canvas/svg) -->
+      <div class="treatment-illustration">
+        <svg width="350" height="240" viewBox="0 0 350 240" style="display: block;">
+          <!-- Brain Silhouette Background -->
+          <path d="M175,30 C240,30 280,70 280,120 C280,170 250,190 200,195 C190,205 180,215 175,220 C170,215 160,205 150,195 C100,190 70,170 70,120 C70,70 110,30 175,30 Z" fill="rgba(13, 148, 136, 0.03)" stroke="rgba(13, 148, 136, 0.15)" stroke-width="1.5" stroke-dasharray="4,4"/>
+          
+          <!-- Normal Skull Edge (Semi-circle outer) -->
+          <path d="M290,120 C290,50 240,40 175,40 C110,40 60,50 60,120" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+          
+          <!-- Blocked artery (ICA) inside skull -->
+          <path d="M175,220 L175,150 C175,130 185,120 205,120" fill="none" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+          <!-- Stenosis site (x mark or visual squeeze) -->
+          <circle cx="175" cy="150" r="8" fill="none" stroke="#ef4444" stroke-width="2"/>
+          <line x1="171" y1="146" x2="179" y2="154" stroke="#ef4444" stroke-width="2"/>
+          <line x1="179" y1="146" x2="171" y2="154" stroke="#ef4444" stroke-width="2"/>
+
+          <!-- Bypass Surgery Pathway (New Artery) -->
+          <path d="M130,220 C120,180 110,130 115,95 C120,70 140,75 165,80 C185,84 200,90 205,120" fill="none" stroke="#0d9488" stroke-width="4" stroke-linecap="round" stroke-dasharray="500" stroke-dashoffset="0">
+            <animate attributeName="stroke-dashoffset" values="500;0" dur="3s" repeatCount="indefinite"/>
+          </path>
+          
+          <!-- Glowing Connection point -->
+          <circle cx="205" cy="120" r="5" fill="#2dd4bf" class="pulse-point">
+            <animate attributeName="r" values="3;7;3" dur="2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite"/>
+          </circle>
+
+          <!-- Labels -->
+          <text x="175" y="235" font-size="10" text-anchor="middle" fill="#94a3b8" font-family="system-ui" data-lang="en">Carotid Artery</text>
+          <text x="175" y="235" font-size="10" text-anchor="middle" fill="#94a3b8" font-family="Cairo, system-ui" data-lang="ar">الشريان السباتي</text>
+          
+          <text x="75" y="80" font-size="10" text-anchor="middle" fill="#0d9488" font-family="system-ui" data-lang="en">Bypass Graft</text>
+          <text x="75" y="80" font-size="10" text-anchor="middle" fill="#0d9488" font-family="Cairo, system-ui" data-lang="ar">وصلة مجازة الشريان</text>
+          
+          <text x="260" y="155" font-size="10" text-anchor="middle" fill="#ef4444" font-family="system-ui" data-lang="en">Narrowed Segment</text>
+          <text x="260" y="155" font-size="10" text-anchor="middle" fill="#ef4444" font-family="Cairo, system-ui" data-lang="ar">منطقة التضيق الشرياني</text>
+
+        </svg>
+      </div>
+
+      <div class="treatment-info">
+        <!-- Block 1 -->
+        <div class="treatment-block">
+          <h3 class="card-title-ar">الأدوية المساعدة</h3>
+          <div class="card-title-en">Medical Management</div>
+          <p class="card-body-ar">لا توجد أدوية لعلاج تضيق الشرايين نفسه أو إيقافه، ولكن يصف الأطباء مميعات الدم ومضادات الصفائح (مثل الأسبرين) لتقليل فرصة تكوّن الجلطات الدموية الدماغية وتخفيف الصداع المتكرر.</p>
+          <p class="card-body-en">While medication cannot reverse or stop the arterial narrowing, blood thinners and antiplatelets (like aspirin) are often prescribed to reduce the risk of blood clots and manage transient ischemic symptoms.</p>
+        </div>
+
+        <!-- Block 2 -->
+        <div class="treatment-block">
+          <h3 class="card-title-ar">جراحة إعادة التروية (البديل الذهبي)</h3>
+          <div class="card-title-en">Revascularization Surgery</div>
+          <p class="card-body-ar">تعتبر الجراحة هي الحل الأكثر فاعلية لتحسين تدفق الدم في الدماغ. وتشمل الجراحة المباشرة (ربط شريان فروة الرأس الخارجي بشريان الدماغ MCA مباشرة) أو الجراحة غير المباشرة (وضع نسيج غني بالأوعية الدموية كالعضلات على سطح الدماغ لتحفيز نمو أوعية جديدة).</p>
+          <p class="card-body-en">Surgery is widely considered the most effective long-term treatment. Revascularization procedures can be Direct (grafting an scalp artery directly to a brain artery) or Indirect (placing vascularized donor tissues onto the brain to stimulate new vessel growth over time).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Important Medical Disclaimer (High Visibility) -->
+  <section class="disclaimer-section" id="disclaimerSection">
+    <div class="disclaimer-content">
+      <div class="disclaimer-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </div>
+      <div class="disclaimer-text">
+        <h4 class="disclaimer-title-ar">إخلاء مسؤولية طبي هام</h4>
+        <div class="disclaimer-title-en">Important Medical Disclaimer</div>
+        <p class="disclaimer-desc-ar">هذا الموقع مخصص للتوعية والتثقيف الصحي فقط. المعلومات الواردة هنا لا تشخص مرض مويا مويا، ولا تغني عن الاستشارة الطبية المتخصصة من طبيب مخ وأعصاب أو إجراء الفحوصات التشخيصية التصويرية اللازمة (مثل الرنين المغناطيسي والقسطرة الشريانية).</p>
+        <p class="disclaimer-desc-en">This website is for awareness and educational purposes only. The information provided does not diagnose Moyamoya Disease and is not a substitute for professional evaluation by a neurologist, neurosurgeon, or diagnostic medical imaging (such as MRI or angiogram).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>
+      <span data-lang="ar">© 2026 نبض الدماغ التفاعلي. إعداد مبادرة مويا مويا - فريق مصراتة.</span>
+      <span data-lang="en">© 2026 Brain Pulse Interactive. Prepared by Moyamoya Initiative - Misrata Team.</span>
+    </p>
+    <p style="margin-top: 10px; font-size: 0.8rem; opacity: 0.7;">
+      <span data-lang="ar">تم التصميم كمعرض طبي رقمي فاخر للعموم.</span>
+      <span data-lang="en">Designed as a premium digital medical installation.</span>
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
